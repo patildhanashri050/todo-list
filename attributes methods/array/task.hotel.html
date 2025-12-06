@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <title>Hotel</title>
+      <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+    <style>
+        body{
+            background-image: url(https://tse2.mm.bing.net/th/id/OIP.U9F3fx4pyLw6B4Yxsw5j0wHaE7?pid=Api&P=0&h=220);
+            background-size: cover;
+            background-repeat: no-repeat;
+            height: 100vh;
+            margin: 0;
+        }
+        .hide{
+            display: none;
+        }
+        #search {
+  border-radius: 20px; 
+  padding: 8px 15px;
+  border: 1px solid #ccc;
+}
+    </style>
+</head>
+<body>
+   <nav class="navbar bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand text-white mx-auto" href="#">|| Shri ||</a>
+  </div>
+</nav>
+<div class="container my-5 d-flex justify-content-center gap-3 ">
+    <button class="btn bg-success btn-outline-light" id="veg">🟢Veg</button>
+    <button class="btn bg-danger btn-outline-light" id="nonveg">🔴Non-veg</button>
+    <button class="btn bg-secondary btn-outline-light" id="all">ALL</button>
+    <input type="text" placeholder="Search here" id="search">
+      
+   
+</div>
+
+       <section class="container mt-5 hide tab">
+      <table class="table table-bordered table-hover table-success table-striped-columns mx-auto" style="width:70%; ">
+        <tr class="text-center table-info">
+        <th>Sl No.</th>
+        <th>Dish</th>
+        <th>Category</th>
+        <th>Price</th>
+        </tr>
+        <tbody id="display-data"></tbody>
+      </table>
+    </section>
+
+</table>
+
+
+<script>
+    let menu=
+        [
+  { sl_num: 1, Dish: 'Paneer Butter Masala', Category: 'Veg', price: '&#8377;250' },
+  { sl_num: 2, Dish: 'Veg Biryani', Category: 'Veg', price: '&#8377;200' },
+  { sl_num: 3, Dish: 'Dal Tadka', Category: 'Veg', price: '&#8377;180' },
+  { sl_num: 4, Dish: 'Palak Paneer', Category: 'Veg', price: '&#8377;240' },
+  { sl_num: 5, Dish: 'Chicken Biryani', Category: 'Non-Veg', price: '&#8377;300' },
+  { sl_num: 6, Dish: 'Butter Chicken', Category: 'Non-Veg', price: '&#8377;350' },
+  { sl_num: 7, Dish: 'Mutton Rogan Josh', Category: 'Non-Veg', price: '&#8377;400' }
+];
+
+    
+    let tdata=document.getElementById('display-data');
+    let veg=document.getElementById('veg');
+    let nonveg=document.getElementById('nonveg');
+    let all=document.getElementById('all');
+    let search=document.getElementById('search');
+  
+    let tab=document.querySelector('.tab');
+    
+
+    function displaydata(data){
+        let details=``;
+        data.forEach((item)=> {
+           details += `<tr class="text-center">
+                    <td>${item.sl_num}</td>
+                    <td>${item.Dish}</td>
+                    <td>${item.Category}</td>
+                    <td>${item.price}</td>
+                    </tr>`
+            
+        });
+        tdata.innerHTML=details;
+    }
+    displaydata(menu);
+
+    veg.addEventListener('click',()=>{
+         tab.classList.remove('hide');
+        let filtered_veg=menu.filter((item) => 
+           item.Category === 'Veg');
+    
+        displaydata(filtered_veg);
+
+    });
+    nonveg.addEventListener('click',()=>{
+        tab.classList.remove('hide');
+        let  filtered_nonveg=menu.filter((item)=>
+        item.Category ==='Non-Veg');
+        displaydata( filtered_nonveg);
+    });
+
+    all.addEventListener('click',()=>{
+        tab.classList.remove('hide');
+        
+        let  filtered_all=menu.filter((item)=>
+        item.Category);
+        displaydata( filtered_all);
+    });
+
+   search.addEventListener('keyup', (e) => {
+    tab.classList.remove('hide');
+    let user_in= e.target.value.toLowerCase();  // take what user typed
+    let filtered_search = menu.filter(item => 
+        item.Dish.toLowerCase().includes(user_in)  // check if dish name contains it
+    );
+    displaydata(filtered_search);
+     // show filtered menu
+    
+});
+ search.value="";
+  
+
+
+
+
+
+</script>
+</body>
+</html>

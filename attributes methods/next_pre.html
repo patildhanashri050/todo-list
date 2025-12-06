@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <title>pagenation</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <style>
+         .bg{
+            
+   background: linear-gradient(135deg, #2c3e50, #4ca1af);
+     color: white;
+    
+    }
+    </style>
+   
+</head>
+<body>
+    <h1>pagenation</h1>
+    <div class="card w-25 m-auto my-4 " >
+        <div class="card-header d-flex justify-content-around bg-info">
+            <button id="one" class="bg">1</button>
+            <button id="two">2</button>
+            <button id="three">3</button>
+        </div>
+        <div class="card-body text-center" style="height: 150px;">
+            <h4 id="msg" class="mt-4">Step 1 : Attend classes</h4>
+        </div>
+        <div class="card-footer d-flex justify-content-between bg-info">
+            <button id="prev" class="btn btn-secondary">⏮️Previous</button>
+            <button id="next" class="btn btn-secondary">next⏭️</button>
+        </div>
+    </div>
+    
+
+    <script>
+        let two = document.querySelector('#two')
+        let three = document.querySelector('#three')
+        let prev = document.querySelector('#prev')
+        let next= document.querySelector('#next')
+        let msg=document.querySelector('#msg')
+        let count=1;
+
+        next.addEventListener('click',()=>{
+            if (count<3){
+                count++
+                
+            if(count==2){
+                two.classList.add('bg')
+                msg.textContent = 'Step 2 : Give Interviews';
+               
+
+            }
+            if (count==3){
+                three.classList.add('bg')
+                 msg.textContent = 'Step 3 : Perform well and get job';
+            }
+        }
+                
+        })
+         prev.addEventListener('click',()=>{
+            if(count>1){
+           count--
+           if(count==1){
+            two.classList.remove('bg')
+        msg.textContent = 'Step 1 : Attend classes';}
+             if (count==2){
+             three.classList.remove('bg')
+            msg.textContent = 'Step 2 : Give Interviews';
+             }
+            }
+          })
+
+
+          
+       
+
+
+        
+    </script>
+
+    
+</body>
+</html>

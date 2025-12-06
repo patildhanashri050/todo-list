@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <title>calculator</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous" />
+</head>
+<body>
+    <div class="row">
+        <div class="col-md-4 m-auto mt-5">
+   <div class="card ">
+  <div class="card-header bg-dark text-white text-center">
+    Calculator
+  </div>
+  <div class="card-body " id="card">
+   
+     
+    
+ 
+  
+    <div id="input">
+    <input type="number" placeholder="Enter value of A"  class="my-3 w-100" id="a"><br>
+    <input type="number" placeholder="Enter value of B" class="w-100" id="b">
+    <div id="sign" class="d-flex justify-content-evenly my-3">
+    <button class="btn  btn-danger" id="add">+</button>
+    <button class="btn  btn-primary" id="sub">-</button>
+    <button class="btn  btn-warning" id="mul">*</button>
+    <button class="btn  btn-success" id="div">/</button>
+    <button class="btn btn-info" id="mod">%</button>
+    </div>
+    </div>
+    </div>
+    <div class="card-footer text-center bg-dark text-white" id="total">
+      Total :
+
+    </div>
+  
+  </div>
+  
+</div>
+</div>
+
+<script>
+  let a=document.querySelector('#a');
+  let b=document.querySelector('#b');
+
+  let  total=document.querySelector('#total');
+   let  add=document.querySelector('#add');
+    let sub=document.querySelector('#sub');
+     let  mul=document.querySelector('#mul');
+      let  div=document.querySelector('#div');
+       let  mod=document.querySelector('#mod');
+
+      
+      
+
+       add.addEventListener('click',function(){
+         let a_num=Number(a.value);
+       let b_num= Number(b.value);
+        total.textContent= `Total  :   ${( a_num + b_num)}`;
+
+       })
+
+       sub.addEventListener('click',function(){
+         let a_num=Number(a.value);
+       let b_num= Number(b.value);
+        total.textContent= `Total  :   ${( a_num - b_num)}`;
+
+       })
+
+        mul.addEventListener('click',function(){
+         let a_num=Number(a.value);
+       let b_num= Number(b.value);
+        total.textContent= `Total  :   ${( a_num * b_num)}`;
+
+       })
+
+        div.addEventListener('click',function(){
+         let a_num=Number(a.value);
+       let b_num= Number(b.value);
+        if (b_num === 0) {
+      total.textContent = 'Total: Cannot divide by 0';
+    } else {
+      total.textContent = 'Total: ' + (a_num / b_num);
+    }
+  });
+
+  mod.addEventListener('click',function(){
+         let a_num=Number(a.value);
+       let b_num= Number(b.value);
+        total.textContent= `Total  :   ${( a_num % b_num)}`;
+
+       })
+
+       
+          
+
+</script>
+
+
+
+    
+</body>
+</html>
+
+</body>
+</html>

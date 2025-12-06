@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>hhkih</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    crossorigin="anonymous" />
+</head>
+<body>
+<div class="row">
+  <div class="col-md-4 m-auto mt-5">
+    <div class="card">
+      <div class="card-header bg-dark text-white text-center">
+        Calculator
+      </div>
+      <div class="card-body">
+        <input type="number" placeholder="Enter value of A" class="my-3 w-100" id="a">
+        <input type="number" placeholder="Enter value of B" class="w-100" id="b">
+        <div class="d-flex justify-content-evenly my-3" id="buttons">
+          <button class="btn btn-danger" data-op="+">+</button>
+          <button class="btn btn-primary" data-op="-">-</button>
+          <button class="btn btn-warning" data-op="*">*</button>
+          <button class="btn btn-success" data-op="/">/</button>
+          <button class="btn btn-info" data-op="%">%</button>
+        </div>
+      </div>
+      <div class="card-footer text-center bg-dark text-white" id="total">
+        Total:
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const a = document.querySelector('#a');
+const b = document.querySelector('#b');
+const total = document.querySelector('#total');
+
+document.querySelectorAll('#buttons button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const aNum = Number(a.value);
+    const bNum = Number(b.value);
+    const op = btn.getAttribute('data-op');
+
+    let result;
+    switch(op) {
+      case '+': result = aNum + bNum; break;
+      case '-': result = aNum - bNum; break;
+      case '*': result = aNum * bNum; break;
+      case '/': 
+        result = bNum === 0 ? 'Cannot divide by 0' : aNum / bNum; 
+        break;
+      case '%': result = aNum % bNum; break;
+    }
+    total.textContent = `Total: ${result}`;
+  });
+});
+</script>
+</body>
+</html>

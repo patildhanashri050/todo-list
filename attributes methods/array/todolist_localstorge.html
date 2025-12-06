@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>To-Do App</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+</head>
+<body>
+  <div class="row">
+    <div class="col-md-4 m-auto mt-5">
+      <div class="card">
+        <h5 class="card-header">To-Do List</h5>
+        <div class="card-body">
+          <input type="text" placeholder="Enter Task" class="form-control mb-2" id="task-ele">
+          <button class="btn btn-info w-100" id="btn">Add Task</button>
+        </div>
+        <ul id="task-list" class="list-group list-group-flush"></ul>
+      </div>
+    </div>
+  </div>
+
+  <script>
+//     // Always start fresh with default tasks
+// let a = ["hi","hlo"];
+// localStorage.setItem("tasks", JSON.stringify(a));
+
+    let a= JSON.parse(localStorage.getItem("tasks")) || []; // Load tasks from localStorage
+    let input_user = document.getElementById("task-ele");
+    let btn = document.querySelector('#btn');
+    let task_list = document.getElementById('task-list');
+  
+    // Save to localStorage
+    function saveTasks() {
+      localStorage.setItem("tasks", JSON.stringify(a));
+    }
+
+    // Display tasks
+    function displaytask(tasks) {
+      if (tasks.length === 0) {
+        task_list.innerHTML = `<li class="list-group-item text-center">Please add task</li>`;
+        return;
+      }
+
+      let eachtask = "";
+      tasks.forEach((task, i) => {
+        eachtask += `
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <span class="fw-bold">${task}</span>
+            <div>
+              <button class="btn btn-sm btn-outline-primary me-2" onclick="updateTask(${i})">🖋️</button>
+              <button class="btn btn-sm btn-outline-danger" onclick="deleteTask(${i})">❌</button>
+            </div>
+          </li>
+        `;
+      });
+      task_list.innerHTML = eachtask;
+    }
+
+    // Add Task
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();  //stops page refresh.
+      let task = input_user.value.trim();
+      if (task) {
+        a.unshift(task);
+        saveTasks();
+        displaytask(a);
+        input_user.value = "";
+      }
+    });
+
+    // Delete Task
+    function deleteTask(id) {
+      a.splice(id, 1);
+      saveTasks();
+      displaytask(a);
+    }
+
+    // Update Task
+    function updateTask(id) {
+      input_user.value = a[id];
+      a.splice(id, 1);
+      saveTasks();
+      displaytask(a);
+    }
+
+    // First display when page loads
+    displaytask(a);
+
+    
+  </script>
+</body>
+</html>

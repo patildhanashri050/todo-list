@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <title>Document</title>
+   <style>
+    div{
+        height: 500px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+    }
+ .btn{
+        display: flex;
+        gap:20px;
+    }
+   </style>
+</head>
+<body>
+    <div class="btn">
+    <button id="set">Set local</button>
+    <button id="get">get local</button>
+    <button id="sset">Set session</button>
+    <button id="sget">get session</button></div>
+
+    <script>
+        let set=document.querySelector('#set');
+        let get=document.querySelector('#get');
+        let sset=document.querySelector('#sset');
+        let sget=document.querySelector('#sget');
+
+        let l=localStorage.getItem('l');
+        let s=sessionStorage.getItem('0');
+      
+
+        set.addEventListener('click',()=>{
+            l++;
+            localStorage.setItem('l',l);
+            alert('Data saved in local storage');
+        })
+
+        get.addEventListener('click',()=>{
+            let dis=localStorage.getItem('l');
+            console.log(dis);
+            alert(`local storge value is ${dis}`);
+        })
+
+        sset.addEventListener('click',()=>{
+            s++
+            sessionStorage.setItem('s',s);
+            alert('data saved in session storage');
+        })
+
+        sget.addEventListener('click',()=>{
+            let sdis=sessionStorage.getItem('s');
+            console.log(sdis);
+            alert(`session storage value is ${sdis}`)
+        })
+
+    </script>
+    
+    
+</body>
+</html>

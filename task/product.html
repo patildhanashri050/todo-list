@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+      <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet" />
+       <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+       <style>
+        .hide{
+            visibility: hidden;
+        }
+       </style>
+</head>
+<body>
+     <div class="container d-flex justify-content-around mt-5">
+        <div class="sort d-flex">
+    <button class="btn  btn-dark btn-sm h-50 w-20" id="sort">   Sort   </button></div>
+   
+    
+    <div class="lh d-flex flex-column hide" id="con"   >
+        <button class="btn btn-info mb-2" id="low">Low to High</button>
+        <button class="btn btn-info" id="high">High to low </button>
+    </div>
+     <div class="d-flex flex-column ">
+     <input type="number" placeholder="minPrice" class="mb-2" id="min">
+     <input type="number" placeholder="maxPrice" id="max">
+     <button class="btn btn-success btn-sm w-50 mt-2 ms-5" id="view">View</button>
+     
+</div>
+
+    </div>
+    <div class="search d-flex justify-content-start ">
+    <input type="text" placeholder="Search here" id="search" class="mt-4 mb-2 form-control w-25 " style="margin-left: 120px;">
+    <select id="sel" class="h-25 mt-4 mb-2 ms-2 gap-2">
+        <option value="Select">Select</option>
+        <option value="Plantting">Plantting</option>
+        <option value="Accessiores">Accessiores</option>
+        <option value="Cloths">Cloths</option>
+         <option value="Electronics">Electronics</option>
+          <option value="Cloths">Cloths</option>
+          <option value="other">other</option>
+      </select>
+  
+  </div>
+    
+    
+    
+  <div class="container mt-5">
+    <table class="table table-bordered mt-5 ">
+      <thead class="table-dark text-center">
+        <tr>
+            <th>Sl no</th>
+          <th>Products</th>
+          <th>category</th>
+          <th>Price</th>
+        </tr>
+      </thead>
+      
+      <div class="col-md-4 d-flex flex-column " >
+        <input type="range" class="form-range w-50"  value="500" max="4000" step="1"  id="range_ele" >
+        <input type="number" readonly id="dis" class="w-25" >
+
+      </div>
+
+
+      <tbody id="display_data" class="table-danger"></tbody>
+    
+    </table>
+  </div>
+  <script>
+       let products = [
+      {slno:1,product:"Pot",category:'Plantting', price:500},
+      {slno:2,product:"Necklace",category:'Accessiores',price:3000},
+      {slno:3,product:"Onepiece",category:'Cloths',price:1000},
+      {slno:4,product:"Watch",category:'electronics',price:3999},
+      {slno:5,product:"Tops",category:'Cloths',price:1500},
+     {slno:6,product:"Pot",category:'Plantting', price:500},
+      {slno:7,product:"Necklace",category:'Accessiores',price:3000},
+      {slno:8,product:"Onepiece",category:'Cloths',price:1000},
+      {slno:9,product:"Watch",category:'electronics',price:3999},
+      {slno:10,product:"Tops",category:'Cloths',price:1500},
+    ];
+
+    let tdata = document.getElementById("display_data");
+    let sort = document.getElementById("sort");
+     let con = document.getElementById("con");
+    let low= document.getElementById("low");
+     let high = document.getElementById("high");
+     let min = document.getElementById("min");
+     let max = document.getElementById("max");
+     let view= document.getElementById("view");
+
+    
+    function displaydata(data) {
+      let htmlcode = ``;
+      data.forEach(ele => {
+        htmlcode += 
+        `<tr>
+             <td class="text-center">${ele.slno}</td>
+          <td class="text-center">${ele.product}</td>
+          <td class="text-center">${ele.category}</td>
+            <td class="text-center">${ele.price}</td> 
+        </tr>`;
+      });
+      tdata.innerHTML = htmlcode;
+    }
+      
+  
+    displaydata(products);
+
+sort.addEventListener("click", () => {
+  con.classList.remove('hide');
+});
+
+
+   low.addEventListener('click',()=>{
+    con.classList.add('hide')
+    let low_pro=products.sort((a,b) => a.price-b.price)
+    
+    displaydata(low_pro);
+})
+
+high.addEventListener('click',()=>{
+    con.classList.add('hide')
+    let high_pro=products.sort((a,b) => b.price-a.price)
+   
+     displaydata(high_pro);
+   })
+
+   //max
+
+  view.addEventListener('click',()=>{
+    // let minval=Number(min.value);
+    // let maxval=Number(max.value);
+    if(!min.value ||! max.value){
+    alert(`check min and max`);
+     displaydata(products);
+     return;
+    }
+
+    let filterval= products.filter((ele) => ele.price >= min.value && ele.price <= max.value);
+    displaydata(filterval);
+    min.value="";
+    max.value='';
+    
+   })  
+
+   let search=document.querySelector('#search');
+   search.addEventListener('keyup',function(event){
+    let searchValue=event.target.value.toLowerCase();
+    let filterd_Cat=products.filter(ele => ele.category.toLowerCase().includes(searchValue));
+    displaydata(filterd_Cat)
+
+   })
+
+   let sel=document.querySelector('#sel');
+   sel.addEventListener('change',function(event){
+    let selVal=event.target.value.toLowerCase();
+       let filterd_sel=products.filter(ele => ele.category.toLowerCase().includes(selVal));
+    // let filterd_sel=products.filter(ele => ele.category == selVal.toLowerCase() )
+    displaydata(filterd_sel);
+   })
+
+  
+   let range_ele = document.querySelector('#range_ele');
+
+range_ele.addEventListener('change', function(e) {
+    let rangeVal = e.target.value;
+
+    dis.value=rangeVal;
+    let filtered_range = products.filter(ele => ele.price <= rangeVal);
+
+    displaydata(filtered_range);
+});
+
+  </script>
+
+</body>
+</html>

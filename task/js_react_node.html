@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>checkbox</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      crossorigin="anonymous" />
+      <style>
+        .info{
+            display: none;
+            margin: 0px;
+            padding: 0px;
+        }
+      </style>
+</head>
+<body>
+   
+        
+            <div class="card m-auto mt-5" style="width: 700px; ">
+                <div class="card-body">
+                    <table class="table">
+                        <colgroup>
+                          <col style="width: 30%">   <!-- First column wider -->
+                          <col style="width: 70%">    <!-- Second column takes rest -->
+                      </colgroup>
+                        <tbody>
+                            <tr>
+                            <td>
+                                    <input type="checkbox" id="js"> &nbsp;<span class="fw-semibold">Js</span> </td>
+                            <td><div class="info" id="ijs"><b>JavaScript (JS):</b> A lightweight, interpreted programming language mainly used to make web pages interactive and dynamic. It runs in browsers and is essential for front-end development.</div>
+                </td></tr>
+                <tr><td>
+                    <input type="checkbox"  id="react" > &nbsp; <span class="fw-semibold">React</span> </td>
+                    <td><div class="info" id="ire"><b>React:</b> A JavaScript library developed by Facebook for building fast, reusable, and component-based user interfaces, especially single-page applications.</div></td>
+                </tr>
+                      
+                <tr>
+                    <td> <input type="checkbox"  id="node"> &nbsp;<span class="fw-semibold">Node</span> </td>
+                    <td><div class="info" id="inode"><b>Node.js:</b> A JavaScript runtime built on Chrome’s V8 engine that allows running JS on the server side for building scalable network applications.</div></td>
+                </tr>
+            </tbody>
+                    </table>
+                    
+                </div>
+                    
+                </div>
+
+                <script>
+                    let js=document.querySelector('#js');
+                     let react=document.querySelector('#react');
+                      let node=document.querySelector('#node');
+                      let ijs=document.querySelector('#ijs');
+                     let ire=document.querySelector('#ire');
+                      let inode=document.querySelector('#inode');
+
+
+                      js.addEventListener('change',function(){
+                        if(js.checked){
+                        
+                        ijs.classList.remove('info')}
+                        else{
+                             ijs.classList.add('info')}
+
+                        }
+                      )
+                      node.addEventListener('change',function(){
+                        if(node.checked){
+                        
+                        inode.classList.remove('info')}
+                        else{
+                             inode.classList.add('info')}
+
+                        }
+                      )
+                      react.addEventListener('change',function(){
+                        ire.classList.toggle('info',! react.checked);
+                        // if(react.checked){
+                        
+                        // ire.classList.remove('info')}
+                        // else{
+                        //      ire.classList.add('info')}
+
+                        }
+                      )
+                </script>
+            
+</body>
+</html>

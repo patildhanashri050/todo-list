@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            margin: 0;
+        }
+        nav{
+            background:linear-gradient(90deg,rgb(145, 142, 142),black);
+            padding: 1.5rem;
+        }
+        .cards{
+            padding: 20px;
+        }
+        .card{
+            width: 300px;
+            height: 420px;
+            border: 2px solid black;
+            box-shadow: 0 0 10px black;
+            border-radius: 10px;
+        }
+        .card>img{
+            width: inherit;
+            height: 250px;
+            border-radius: 10px;
+        }
+        .content{
+            text-align: center;
+        }
+        button{
+            border-radius: 100%;
+            padding: 10px;
+        }
+        span{
+            font-weight: bold;
+            font-size: larger;
+        }
+        h2,h3{
+            font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        a{
+            text-decoration: none;
+            color: black;
+            font-size: x-large;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="#">🛒 Amazon</a>
+    </nav>
+    <div class="cards">
+        <div class="card">
+            <img src="./apple.jpeg" alt="">
+            <div class="content">
+                <h2>Apple Watch</h1>
+                <h3>&#8377; <span id="money"></span></h3>
+                <button onclick="decrement()">➖</button> &nbsp;
+                <span id="qty-ele"></span>
+                &nbsp;
+                <button onclick="increment()">➕</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        let quantity=document.getElementById("qty-ele");
+        let qty=1;
+        quantity.textContent=qty;
+        let money=document.getElementById("money");
+        let price=24900;
+        money.textContent=price
+        function increment(){
+            qty++;
+            quantity.textContent=qty;
+            money.textContent=price*qty;
+        }
+        function decrement(){
+            if(qty>1){
+                qty--;
+                quantity.textContent=qty;
+                money.textContent=price*qty;
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     <title>Document</title>
+</head>
+<body>
+<h1 id="h1-tag">click buttons to display msg</h1>
+   <!-- <button onclick="Hii()">Hi</button>
+    <button onclick="Hlo()">Hlo</button>
+    <button onclick="bye()">Bye</button>-->
+
+    <button id="hi">Hi</button>
+    <button id="hlo">Hlo</button>
+    <button id="bye">bye</button>
+
+
+    <script>
+        let ele=document.querySelector('#h1-tag');
+        let hii=document.querySelector('#hi');
+        let hlo=document.querySelector('#hlo');
+        let bye=document.querySelector('#bye');
+
+        hii.addEventListener('click',()=>{
+            ele.textContent=1;
+        })
+
+         hlo.addEventListener('click',()=>{
+            ele.textContent='Hello all,Welcome to jspiders🤝🙏 ';
+        })
+         
+
+        bye.addEventListener('click',()=>{
+            ele.textContent='Byee all 👋👋 ';
+        })
+        
+
+
+        /*function Hii(){
+            ele.textContent='Hii all👋';
+        }
+
+        function Hlo(){
+            ele.textContent='Hello all,Welcome to jspiders🤝🙏 ';
+        }
+
+        function bye(){
+            ele.textContent='Byee 👋👋';
+        }*/
+    </script>
+    
+</body>
+</html>

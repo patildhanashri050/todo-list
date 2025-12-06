@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>classlist</title>
+</head>
+<body>
+    <style>
+        .bg-color{
+            background-color: rgb(35, 131, 99);
+
+        }
+        .text{
+            color: red;
+        }
+        .align{
+            text-align: center;
+        }
+    </style>
+    <h1>classlist</h1>
+
+    <h2>hiiii</h2>
+
+
+    <script>
+        let ad=document.querySelector('h2');
+        
+
+         ad.classList.add('bg-color') ;       /*in classlist its take multiple classes*/
+         ad.classList.add('text');
+    //     let b=ad.setAttribute('class','bg-color');   its take 2nd one means text in this we can pass only one class
+    //     console.log(b);
+    //    let a= ad.setAttribute('class','text');
+    //    console.log(a);
+        ad.classList.remove('text');
+        console.log(ad.classList)//lenght 1 bcz we remove text
+        console.log(ad.classList.contains('text'));//false bcz we remove text
+        console.log(ad.classList.contains('bg-color'));
+         ad.classList.replace('bg-color','align')
+
+         
+
+        
+
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <title>Document</title>
+   <style>
+    .h1-cl{
+        color: red;
+    }
+   </style>
+</head>
+<body>
+    <h1 id="h1-tag" align="center">Heading</h1>
+
+    <script>
+        let ele=document.querySelector('#h1-tag');
+       
+        let value=ele.setAttribute('class','h1-cl');
+
+        console.log(value);
+    </script>
+</body>
+</html>

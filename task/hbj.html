@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <title>Calculator</title>
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+   <style>
+    .container{
+        height: 250px;
+        width: 320px;
+        display: grid;
+        background-color: rgb(181, 155, 155);
+        grid-template-columns: 80px 80px 80px 80px;
+        grid-template-rows: 80px 80px 80px 80px 80px;
+    }
+    .upper{
+        height: 60px;
+        width: 320px;
+        background-color: black;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding: 10px;
+        box-sizing: border-box;
+    }
+    #display{
+        color: white;
+        font-size: 24px;
+        font-family: monospace;
+        overflow-x: auto;
+    }
+    .items{
+        background-color:black;
+        border: 2px solid black;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: x-large;
+        font-weight: bolder;
+        font-family: sans-serif;
+        cursor: pointer;
+    }
+    .item5{ grid-column: 4; grid-row: 2; }
+    .item6{ grid-column: 4; grid-row: 3; }
+    .item7{ grid-column: 4; grid-row: 4; }
+    .item8{ grid-column: 4; grid-row: 5; }
+    .item18{ grid-column: 1/3; }
+    .item19{ grid-column: 3; }
+    .sign{ color: orange; }
+    .btn:hover{ background-color: #444; }
+    body{
+        display: flex;
+        justify-content: center;
+        margin-top: 123px;
+    }
+   </style>
+</head>
+<body>
+    <div class="all">
+        <!-- Display -->
+        <div class="upper">
+            <div id="display">0</div>
+        </div>
+        
+        <!-- Buttons -->
+        <div class="container"> 
+            <div class="items sign" id="clear"><i class="bi bi-x-circle-fill"></i></div>
+            <div class="items sign" id="back"><i class="bi bi-backspace-reverse-fill"></i></div>
+            <div class="items sign">%</div>
+            <div class="items sign">/</div>
+            <div class="items sign item5">*</div>
+            <div class="items sign item6">-</div>
+            <div class="items sign item7">+</div>
+            <div class="items sign item8" id="total">=</div>
+            <div class="items btn">7</div>
+            <div class="items btn">8</div>
+            <div class="items btn">9</div>
+            <div class="items btn">4</div>
+            <div class="items btn">5</div>
+            <div class="items btn">6</div>
+            <div class="items btn">1</div>
+            <div class="items btn">2</div>
+            <div class="items btn">3</div>
+            <div class="items btn item18">0</div>
+            <div class="items btn item19">.</div>
+        </div>
+    </div>
+
+    <script>
+        let display = document.getElementById("display");
+        let buttons = document.querySelectorAll(".items");
+
+        let expression = "";
+
+        buttons.forEach(button => {
+            button.addEventListener("click", () => {
+                let value = button.innerText.trim();
+
+                if (button.id === "clear") {
+                    expression = "";
+                    display.innerText = "0";
+                } 
+                else if (button.id === "back") {
+                    expression = expression.slice(0, -1);
+                    display.innerText = expression || "0";
+                } 
+                else if (button.id === "total") {
+                    try {
+                        // Replace × symbol with *
+                        let result = eval(expression.replace("x", "*"));
+                        display.innerText = result;
+                        expression = result.toString();
+                    } catch {
+                        display.innerText = "Error";
+                        expression = "";
+                    }
+                } 
+                else {
+                    expression += value;
+                    display.innerText = expression;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

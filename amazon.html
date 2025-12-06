@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Document</title>
+    <style>
+        nav{
+            background-color:navy;
+            color: white;
+            margin-top: 0px;
+            padding: 5px;
+        }
+        .container{
+            margin-top: 50px;
+            height: 400px;
+            width: 243px;
+            border: 2px solid black;
+            box-shadow: 0px 2px 20px ;
+        }
+        .content{
+            text-align: center;
+        }
+        .btn{
+            border: 2px black;
+            border-radius: 60%;
+            text-align: center;
+        }
+        .btn button{
+            cursor: pointer;
+        }
+        img{
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <h1>🛒Amazon</h1>
+    </div>
+
+
+    <div class="container">
+        <div>
+        <img src="./img/watch.jpg" alt="img is not found" >
+        </div>
+        <section class="content">
+            <h1>Apple watch</h1>
+            <p> &#8377 40,000</p>
+        </section>
+        <div class="btn">
+             <button onclick="decrese()">➖</button>
+             <span id="count"> 1 </span>&nbsp;
+            <button onclick="increase()">➕</button>
+            
+           </div>
+        </div>
+
+
+
+        <script>
+            let c=0;
+
+            function increase(){
+                c++;
+                 document.getElementById("count").innerText=c;
+            }
+            
+            function decrese(){
+                if (c>1) {
+                    c--;
+            
+                    document.getElementById("count").innerText=c;
+                }
+            }
+                
+            
+        
+
+
+        </script>
+        
+    
+    
+</body>
+</html>

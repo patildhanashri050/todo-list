@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+  </head>
+  <body>
+    <nav class="navbar navbar-dark bg-dark">
+      <a href="#" class="navbar-brand">Instragram</a>
+    </nav>
+    <div class="row">
+      <div class="col-md-3 m-auto mt-5">
+        <div class="card">
+          <div class="card-header">
+            <h5 class="card-title">dhanashree_patil</h5>
+            <img
+              src="../../img/dhanu.JPG"
+              alt="image not found"
+              height="200px"
+              width="200px"
+              style="margin-left: 16%"
+            />
+          </div>
+          <div class="card-body">
+            <h6></h6>
+
+            <p class="card-text">
+              Ganapati Bappa Moraya🙏🌺💝|| Home bappa🏠🙏
+            </p>
+            <div class="d-flex justify-content-center gap-3">
+              <div>
+                <h3 id="li" class="ms-4">0</h3>
+                <button class="btn btn-primary ms-1 me-4" id="like">Like👍</button>
+              </div>
+              &nbsp;
+              <div >
+                <h3  class="ms-4" id="dis">0</h3>
+                <button class="btn btn-danger" id="dislike">Dislike👎</button>
+              </div>
+            </div>
+          </div>
+          <div class="card-footer text-center">
+            <button class="btn btn-sm btn-success">
+              Total <span id="total">0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let like = document.getElementById("like");
+      let dislike = document.getElementById("dislike");
+      let total = document.getElementById("total");
+
+      let dis=document.getElementById('dis');
+       let li = document.getElementById("li");
+
+   
+      
+
+      let l = parseInt(localStorage.getItem("l")) || 0;
+      let d = parseInt(localStorage.getItem("d")) || 0;
+
+      
+
+      like.addEventListener("click", () => {
+        l++;
+        localStorage.setItem("l", l);
+        li.textContent = l;
+        total.textContent = l + d;
+        localStorage.setItem('total',l+d)
+      });
+
+      dislike.addEventListener("click", () => {
+        d++;
+        localStorage.setItem("d", d);
+     
+        dis.textContent = d;
+        total.textContent = l + d;
+        localStorage.setItem('total',l+d)
+      });
+    </script>
+  </body>
+</html>

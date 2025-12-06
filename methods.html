@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>jsss</h1>
+    <h1 id="h1-tag">Hii</h1>
+    <h1>hey</h1>
+    <p class="p-tag">
+      Lorem ipsum dolor sit amet consectetur, adipisicing elit. Laborum neque
+      molestiae saepe nobis voluptates quae laboriosam similique magnam sint
+      voluptatem doloribus, ex commodi! Incidunt nobis numquam ex ullam nesciunt
+      quia.
+    </p>
+    <h2 class="h-tag">hello</h2>
+    <h2 class="h-tag">How are you</h2>
+    <a href="#">Amazon</a>
+
+    <script>
+      let tag = document.getElementsByTagName("h1");
+      console.log(tag);
+      for (let i = 0; i < tag.lenght; i++) {
+        console.log(tag[i]);
+        console.log(tag[i].textContent);
+      }
+
+     let iddd = document.getElementById("h1-tag");
+      iddd.textContent = "Hello!!";
+      console.log(iddd);
+      console.log(iddd.textContent);
+
+
+      let classs = document.getElementsByClassName("h-tag");
+      console.log(classs);
+
+
+      let any=document.querySelector('h1');
+      console.log(any);
+      console.log(any.textContent);/*first match*/
+
+
+      let all=document.querySelectorAll('h1');
+      console.log(all);
+      console.log(all.textContent);
+
+
+
+
+
+
+      
+    </script>
+  </body>
+</html>
